@@ -36,10 +36,23 @@ jobs:
       - name: Build Application
         run: npm run build
 
+      - name: Start Vite Server
+        run: |
+          npm run dev -- --host 127.0.0.1 > vite.log 2>&1 &
+          echo $! > vite.pid
+
+      - name: Wait for Vite Server
+        run: |
+          for i in {1..30}; do
+            if curl --fail http://127.0.0.1:5173; then
+              echo "Vite server is ready!"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          cat vite.log
+          exit 1
+
       - name: Run Cypress E2E Tests
-        uses: cypress-io/github-action@v6
-        with:
-          install: false
-          start: npm run dev -- --host 127.0.0.1
-          wait-on: 'http://127.0.0.1:5173'
-          command: npm run e2e
+        run: npm run e2e
