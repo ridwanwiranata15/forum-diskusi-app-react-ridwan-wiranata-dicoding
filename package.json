@@ -11,7 +11,9 @@
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
     "e2e": "cypress run",
-"e2e:open": "cypress open"
+    "e2e:open": "cypress open",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
@@ -43,6 +45,18 @@
     "globals": "^17.15.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "typescript": "^7.1",
+    "storybook": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "eslint-plugin-storybook": "^11.1.0",
+    "vitest": "latest",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "playwright": "latest"
   }
 }
